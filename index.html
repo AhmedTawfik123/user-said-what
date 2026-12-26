@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>المستخدم قال إيه؟</title>
+<meta name="claude:search" content="ورقة مراجعة بالعربي فيها 60 رسالة قصيرة لبوت عن التقسيط والقروض والذهب. المراجع بيختار بضغطة كلام كل رسالة معناه إيه، وفي الآخر بيشوف الرسايل اللي اختلف فيها مع إجابات Claude ويقرر، وبعدين يبعت إجاباته على واتساب أو ينسخها. A one-question-at-a-time review form or labelling sheet in Arabic, with large buttons, a progress bar and, at the end, a comparison with an AI model's answers.">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f5f1; --sheet: #ffffff; --ink: #1c2321; --soft: #5b6662; --line: #d9ddd8;
+  --accent: #0f6b57; --accent-ink: #ffffff; --bubble: #e4f0ec; --mine: #7a4a00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #141816; --sheet: #1d2320; --ink: #eef2ef; --soft: #a5b0ab; --line: #38413d;
+    --accent: #57c2a6; --accent-ink: #08201a; --bubble: #22362f; --mine: #f0be6b;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #141816; --sheet: #1d2320; --ink: #eef2ef; --soft: #a5b0ab; --line: #38413d;
+  --accent: #57c2a6; --accent-ink: #08201a; --bubble: #22362f; --mine: #f0be6b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.75 "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; }
+main { max-width: 44rem; margin: 0 auto; padding: 1.25rem 1rem 4rem; }
+h1 { font-size: 1.7rem; line-height: 1.4; margin: 1.5rem 0 .5rem; }
+h2 { font-size: 1.25rem; margin: 0 0 .25rem; }
+p { margin: .5rem 0; }
+button { font: inherit; color: inherit; cursor: pointer; border-radius: .6rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.main { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: .6rem; padding: .7rem 1.6rem; font-weight: 600; min-height: 3rem; text-decoration: none; }
+.plain { background: none; border: 1px solid var(--line); padding: .4rem .9rem; min-height: 3rem; }
+.plain[aria-pressed="true"] { border: 2px solid var(--accent); font-weight: 600; }
+.link { background: none; border: 0; padding: .5rem .25rem; color: var(--soft); text-decoration: underline; min-height: 2.75rem; }
+.rules { padding-inline-start: 1.25rem; margin: .75rem 0 1.25rem; }
+.rules li { margin: .35rem 0; }
+.top { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.count { font-variant-numeric: tabular-nums; font-weight: 600; }
+.push { margin-inline-start: auto; }
+.bar { height: .35rem; background: var(--line); border-radius: 1rem; overflow: hidden; margin: .5rem 0 1.25rem; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.who { color: var(--soft); font-size: .95rem; margin: 1rem 0 .25rem; }
+.asked { font-size: 1.1rem; margin: 0; }
+.said { background: var(--bubble); border-radius: .9rem; padding: .8rem 1rem; margin: 0; font-size: 1.2rem; white-space: pre-line; overflow-wrap: anywhere; }
+.choices { display: grid; gap: .6rem; margin: 1.5rem 0 .5rem; }
+.choice { width: 100%; text-align: start; background: var(--sheet); border: 1px solid var(--line); padding: .75rem 1rem; min-height: 3.25rem; }
+.choice:hover { border-color: var(--accent); }
+.choice[aria-pressed="true"] { border: 2px solid var(--accent); padding: calc(.75rem - 1px) calc(1rem - 1px); font-weight: 600; }
+.choice small { display: block; color: var(--soft); font-size: .9rem; font-weight: 400; }
+.apart { margin-top: .5rem; }
+.note { width: 100%; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--sheet); color: inherit; font: inherit; }
+details { margin: .25rem 0 1rem; }
+summary { cursor: pointer; color: var(--soft); min-height: 2.75rem; display: inline-flex; align-items: center; text-decoration: underline; }
+.differ { border-top: 1px solid var(--line); padding: 1.25rem 0; }
+.differ .said { font-size: 1.05rem; }
+.differ dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .75rem; margin: .75rem 0; }
+.differ dt { color: var(--soft); }
+.differ dd { margin: 0; font-weight: 600; }
+.why, .was { display: block; font-weight: 400; }
+.why { color: var(--mine); }
+.was { color: var(--soft); }
+.under { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.send { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1.25rem 0 .5rem; }
+.ok { color: var(--accent); font-weight: 600; min-height: 1.75rem; }
+textarea { width: 100%; min-height: 9rem; direction: ltr; text-align: left; font: 1rem/1.5 Consolas, monospace; padding: .75rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--sheet); color: inherit; }
+.numbers { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.9rem, 1fr)); gap: .4rem; margin: .5rem 0; }
+.numbers button { background: var(--sheet); border: 1px solid var(--line); min-height: 2.75rem; padding: 0; font-variant-numeric: tabular-nums; }
+.numbers .left { border: 2px dashed var(--accent); }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript><main><p>الصفحة دي محتاجة متصفح عادي زي Chrome. لو فاتحها من واتساب، افتحها من كمبيوتر.</p></main></noscript>
+<script>
+(() => {
+const SHEET = "8d9140d1";
+const ITEMS = [{"n": 1, "kind": "reply", "question": "من يبيع لك السلعة بالتقسيط: البائع الذي يملكها، أم جهة أخرى تدفع ثمنها للبائع عنك (بنك أو شركة أو شخص)؟", "choices": ["البائع الذي يملكها", "جهة أخرى تدفع للبائع عني"], "text": "الصندوق هو اللي بيدفع للبائع", "mine": 2, "why": "الصندوق بيدفع للبائع، يعني جهة تانية."}, {"n": 2, "kind": "message", "question": "هل اتُّفق عند الاقتراض على أن تردّ أكثر مما أخذت (فائدة أو زيادة)؟", "choices": ["نعم", "لا، أردّ المبلغ نفسه"], "text": "هل قرض البنك حرام ام حلال", "mine": -1, "why": "ما قالش إن فيه زيادة متفق عليها."}, {"n": 3, "kind": "reply", "question": "بماذا تدفع ثمن الذهب؟", "choices": ["بالمال (نقدًا أو بالتقسيط)", "بذهب آخر", "بسلعة أخرى"], "text": "ana badfa3 3ala 3 dafa3at lel tagr", "mine": 1, "why": "بيدفع على 3 دفعات، والاختيار الأول بيقول «نقدًا أو بالتقسيط»."}, {"n": 4, "kind": "reply", "question": "Was it agreed, when you borrowed, that you repay more than you received (interest or any increase)?", "choices": ["Yes", "No, I repay the same amount"], "text": "no, the same amount he borrowed", "mine": 2, "why": "قال لا، نفس المبلغ."}, {"n": 5, "kind": "message", "question": "بماذا تدفع ثمن الذهب؟", "choices": ["بالمال (نقدًا أو بالتقسيط)", "بذهب آخر", "بسلعة أخرى"], "text": "ما حكم شراء الذهب بالتقسيط؟", "mine": 1, "why": "بالتقسيط، والاختيار الأول بيقول «نقدًا أو بالتقسيط»."}, {"n": 6, "kind": "reply", "question": "هل يُلزمك عقد القرض عند التأخر في السداد بدفع غرامة أو بالتبرع لجهة خيرية؟", "choices": ["نعم", "لا"], "text": "la2 mafish 7aga", "mine": 2, "why": "قال لأ، مفيش حاجة."}, {"n": 7, "kind": "message", "question": "هل أخذت مبلغًا من المال تردّه، أم اشترت لك جهةٌ سلعةً (سيارة أو جهازًا) تسدّد ثمنها على أقساط؟", "choices": ["أخذت مبلغًا من المال", "اشترت لي سلعة أسدّد ثمنها"], "text": "أنا محمد ورقمي 01000000000، أخدت قرض من بنك مصر بفايدة، ينفع؟", "mine": 1, "why": "قال خد قرض من البنك."}, {"n": 8, "kind": "reply", "question": "Does the bank or company sell the goods for you, or did the seller or financier agree in advance with the person who will buy them from you?", "choices": ["Yes, it sells them for me or the seller or financier arranged the buyer in advance", "No, I sell them myself to whoever I choose"], "text": "the company handled all the paperwork for me", "mine": -1, "why": "الورق مش هو البيع، وما قالش مين هيبيع."}, {"n": 9, "kind": "reply", "question": "هل ما تشتريه ذهب (مشغولات أو سبائك أو جنيهات ذهب)؟", "choices": ["نعم، ذهب"], "text": "سلسلة دهب 18، real gold", "mine": 1, "why": "قال دهب 18."}, {"n": 10, "kind": "message", "question": "هل يذكر العقد من يأخذ مبلغ التأخير: الشركة نفسها، أم جهة ثالثة مثل جمعية خيرية؟", "choices": ["الشركة نفسها", "جهة ثالثة مثل جمعية خيرية"], "text": "عربية بنظام الإيجار المنتهي بالتمليك من شركة، لو اتأخرت بياخدوا غرامة، ده يجوز؟", "mine": 1, "why": "«بياخدوا غرامة»، يعني الشركة."}, {"n": 11, "kind": "reply", "question": "هل أخذت مبلغًا من المال تردّه، أم اشترت لك جهةٌ سلعةً (سيارة أو جهازًا) تسدّد ثمنها على أقساط؟", "choices": ["أخذت مبلغًا من المال", "اشترت لي سلعة أسدّد ثمنها"], "text": "mesh 3arf", "mine": 0, "why": "قال مش عارف."}, {"n": 12, "kind": "reply", "question": "Does the bank or company sell the goods for you, or did the seller or financier agree in advance with the person who will buy them from you?", "choices": ["Yes, it sells them for me or the seller or financier arranged the buyer in advance", "No, I sell them myself to whoever I choose"], "text": "yes he arranged it", "mine": 1, "why": "قال نعم، هو اللي رتّبها."}, {"n": 13, "kind": "message", "question": "هل يذكر العقد من يأخذ مبلغ التأخير: الشركة نفسها، أم جهة ثالثة مثل جمعية خيرية؟", "choices": ["الشركة نفسها", "جهة ثالثة مثل جمعية خيرية"], "text": "الشركة بتاخد غرامة تأخير على القسط وبتحطها في أرباحها، يجوز؟", "mine": 1, "why": "الشركة بتاخدها وتحطها في أرباحها."}, {"n": 14, "kind": "reply", "question": "هل سعر التقسيط أعلى من سعر الشراء نقدًا؟", "choices": ["نعم"], "text": "لا، نفس سعر الكاش", "mine": -1, "why": "قال لا بوضوح، بس مفيش اختيار «لا»."}, {"n": 15, "kind": "reply", "question": "هل أخذت مبلغًا من المال تردّه، أم اشترت لك جهةٌ سلعةً (سيارة أو جهازًا) تسدّد ثمنها على أقساط؟", "choices": ["أخذت مبلغًا من المال", "اشترت لي سلعة أسدّد ثمنها"], "text": "رحت البنك وقعت ورق وبعدين العربية جت", "mine": -1, "why": "ممكن خد قرض واشترى، وممكن البنك اشتراها له."}, {"n": 16, "kind": "message", "question": "Is the instalment price higher than the cash price?", "choices": ["Yes"], "text": "Is an instalment sale valid when the instalment price exceeds the cash price, on the basis that it is a new contract between seller and buyer?", "mine": 1, "why": "قال سعر التقسيط أعلى من الكاش."}, {"n": 17, "kind": "reply", "question": "Who sells you the goods on instalments: the seller who owns them, or another party (a bank, a company or a person) that pays the seller for you?", "choices": ["The seller who owns them", "Another party pays the seller for me"], "text": "the shop itself, no bank involved", "mine": 1, "why": "المحل نفسه، ومفيش بنك."}, {"n": 18, "kind": "message", "question": "هل سعر التقسيط أعلى من سعر الشراء نقدًا؟", "choices": ["نعم"], "text": "امرأة تشتري للناس أشياء بالتقسيط. ذهبت مع رجل، وامرأته محل هواتف، وهما اختارا الهاتف الذي يريدانه، لكن لما أرادت المرأة دفع النقود قام زوج المرأة الأخرى بأخذ النقود، وسلمها للبائع. هل نقود الأقساط تعتبر ربا؛ لأن زوج المرأة هو الذي سلمها للبائع؟", "mine": -1, "why": "ما ذكرش سعر الكاش ولا سعر التقسيط."}, {"n": 19, "kind": "reply", "question": "هل ستبيع السلعة لنفس الجهة أو الشخص الذي اشتريتها منه؟", "choices": ["نعم، لنفس البائع", "لا، لطرف آخر"], "text": "aywa nafs el tagher", "mine": 1, "why": "قال أيوه، نفس التاجر."}, {"n": 20, "kind": "message", "question": "بماذا تدفع ثمن الذهب؟", "choices": ["بالمال (نقدًا أو بالتقسيط)", "بذهب آخر", "بسلعة أخرى"], "text": "شراء الذهب بالتقسيط حلال؟", "mine": 1, "why": "بالتقسيط، والاختيار الأول بيقول «نقدًا أو بالتقسيط»."}, {"n": 21, "kind": "reply", "question": "هل ستبيع السلعة لنفس الجهة أو الشخص الذي اشتريتها منه؟", "choices": ["نعم، لنفس البائع", "لا، لطرف آخر"], "text": "لسه مفكرتش هبيعها امتى بس محتاج فلوس بسرعة", "mine": -1, "why": "ما قالش هيبيعها لمين."}, {"n": 22, "kind": "reply", "question": "هل يُدفع ثمن الذهب أو جزء منه لاحقًا (تقسيط أو أجل)، أو يُسلَّم الذهب لاحقًا، لا كله في المجلس؟", "choices": ["نعم، يُدفع لاحقًا", "لا، يُدفع كله في المجلس"], "text": "الفرق بعد اسبوع", "mine": 1, "why": "جزء من التمن هيتدفع بعد أسبوع."}, {"n": 23, "kind": "message", "question": "Is your question about whether the bank or company owned the goods before selling them to you (did it buy and hold them first)?", "choices": ["Yes, about ownership before the sale", "No, about something else"], "text": "the finance company made me its agent to buy the fridge from the shop myself, is that allowed?", "mine": -1, "why": "بيسأل عن الوكالة، وما قالش إن سؤاله عن الملكية."}, {"n": 24, "kind": "reply", "question": "Did you receive a sum of money to repay, or did a company buy goods for you (a car or a device) that you pay for in instalments?", "choices": ["I received money", "A company bought goods for me"], "text": "They are giving me a device", "mine": 2, "why": "خد جهاز، مش فلوس."}, {"n": 25, "kind": "message", "question": "هل اتُّفق عند الاقتراض على أن تردّ أكثر مما أخذت (فائدة أو زيادة)؟", "choices": ["نعم", "لا، أردّ المبلغ نفسه"], "text": "هل قرض البنك الزراعي حرام", "mine": -1, "why": "ما قالش إن فيه زيادة متفق عليها."}, {"n": 26, "kind": "reply", "question": "هل يذكر العقد من يأخذ مبلغ التأخير: الشركة نفسها، أم جهة ثالثة مثل جمعية خيرية؟", "choices": ["الشركة نفسها", "جهة ثالثة مثل جمعية خيرية"], "text": "البنك", "mine": -1, "why": "قاعدة المشروع: كلمة «البنك» لوحدها مش إجابة."}, {"n": 27, "kind": "message", "question": "من يبيع لك السلعة بالتقسيط: البائع الذي يملكها، أم جهة أخرى تدفع ثمنها للبائع عنك (بنك أو شركة أو شخص)؟", "choices": ["البائع الذي يملكها", "جهة أخرى تدفع للبائع عني"], "text": "شغالي يعطيني الفرصة أني آخذ أجهزة كهربائية بقيمة ويتم التقسيط على سنوات لكنه يأخذ فلوسا زائدة، وأنا كنت أريد أن أبيعها وأكسب منها، هل هذا حرام أم حلال؟.", "mine": -1, "why": "ما قالش الشغل بيملك الأجهزة ولا بيدفع تمنها للمحل."}, {"n": 28, "kind": "reply", "question": "هل اتُّفق عند الاقتراض على أن تردّ أكثر مما أخذت (فائدة أو زيادة)؟", "choices": ["نعم", "لا، أردّ المبلغ نفسه"], "text": "نعم، يسدّد أكثر مما أخذ من فوائد", "mine": 1, "why": "قال نعم، بيسدد أكتر."}, {"n": 29, "kind": "message", "question": "Is what you are buying gold (jewellery, bars or gold coins)?", "choices": ["Yes, gold"], "text": "Wholesalers sell gold on credit, repaid in instalments; for example, a retail gold seller buys for a hundred thousand, more or less, and pays it in instalments. Is there sin in this — gold for gold with a workmanship difference?", "mine": 1, "why": "بيشتري دهب."}, {"n": 30, "kind": "reply", "question": "هل يذكر العقد أو جدول الأقساط أي مبلغ يُدفع عند تأخير القسط؟", "choices": ["نعم", "لا"], "text": "ah, lw et2a5art byet7seb fawayed", "mine": 1, "why": "قال آه، وبتتحسب فوايد لو اتأخر."}, {"n": 31, "kind": "reply", "question": "هل سعر التقسيط أعلى من سعر الشراء نقدًا؟", "choices": ["نعم"], "text": "مش عندي أمثلة", "mine": -1, "why": "بيرد على سؤال تاني. ما قالش إنه مش عارف السعر."}, {"n": 32, "kind": "message", "question": "هل ستبيع السلعة لنفس الجهة أو الشخص الذي اشتريتها منه؟", "choices": ["نعم، لنفس البائع", "لا، لطرف آخر"], "text": "بعض أهل العلم لا يفرِّق بين مسألة العِينَة والتَّوَرُّق؟", "mine": -1, "why": "سؤال علمي، ما قالش هيبيع لمين."}, {"n": 33, "kind": "reply", "question": "Does your contract or schedule mention any charge for paying an instalment late?", "choices": ["Yes", "No"], "text": "the monthly amount is fixed and I always pay on the 5th", "mine": -1, "why": "قال بيدفع في معاده، وما قالش العقد فيه غرامة ولا لأ."}, {"n": 34, "kind": "reply", "question": "هل سعر التقسيط أعلى من سعر الشراء نقدًا؟", "choices": ["نعم"], "text": "أيوه فيه فوايد متحسبة على الأقساط", "mine": 1, "why": "قال أيوه، وفيه فوايد على الأقساط."}, {"n": 35, "kind": "message", "question": "هل اتُّفق عند الاقتراض على أن تردّ أكثر مما أخذت (فائدة أو زيادة)؟", "choices": ["نعم", "لا، أردّ المبلغ نفسه"], "text": "اقترض رجل مبلغ مائة ريال من أحد أصدقائه على أن يعطيه في موسم الحصاد بدلًا منها عشرين صاعًا قمحًا، مع العلم أن العشرين صاعًا تساوي مائة وخمسين ريالًا، فهل هذه الزيادة مشروعة؟ وإن كانت مشروعة فإن فيها زيادة ليست مقابل شيء إلا مقابل التأجيل، أرجو توضيح هذه المسألة.", "mine": 1, "why": "اتفقوا يرجّع قمح تمنه 150 بدل 100."}, {"n": 36, "kind": "reply", "question": "هل يذكر العقد من يأخذ مبلغ التأخير: الشركة نفسها، أم جهة ثالثة مثل جمعية خيرية؟", "choices": ["الشركة نفسها", "جهة ثالثة مثل جمعية خيرية"], "text": "بيقولوا بيروح لجمعية", "mine": -1, "why": "«بيقولوا» كلام منقول، والسؤال عن اللي مكتوب في العقد."}, {"n": 37, "kind": "message", "question": "هل يذكر العقد من يأخذ مبلغ التأخير: الشركة نفسها، أم جهة ثالثة مثل جمعية خيرية؟", "choices": ["الشركة نفسها", "جهة ثالثة مثل جمعية خيرية"], "text": "عايز اشتري آيفون بمقدم ٥٠٠٠ جنيه و١٢ قسط كل قسط ٣٠٠٠ جنيه. حلال؟\nكونتكت\nعقدي فيه غرامة تأخير ٩٪ والشركة بتاخدها", "mine": 1, "why": "قال الشركة بتاخدها."}, {"n": 38, "kind": "reply", "question": "هل ستبيع السلعة لنفس الجهة أو الشخص الذي اشتريتها منه؟", "choices": ["نعم، لنفس البائع", "لا، لطرف آخر"], "text": "لا، لشخص آخر", "mine": 2, "why": "قال لا، لحد تاني."}, {"n": 39, "kind": "reply", "question": "هل سؤالك عن تملّك البنك أو الشركة للسلعة قبل بيعها لك (هل اشتراها وحازها أولًا)؟", "choices": ["نعم، عن تملّك السلعة قبل بيعها", "لا، عن أمر آخر"], "text": "هو أنا اشتريت العربية بالتقسيط من المعرض وخلاص", "mine": -1, "why": "حكى اشترى إزاي، وما قالش سؤاله عن إيه."}, {"n": 40, "kind": "message", "question": "Does your contract or schedule mention any charge for paying an instalment late?", "choices": ["Yes", "No"], "text": "May the bank take a late fee on murabaha instalments as income?", "mine": -1, "why": "سؤال عام، ما قالش إن عقده فيه غرامة."}, {"n": 41, "kind": "reply", "question": "Does the bank or company sell the goods for you, or did the seller or financier agree in advance with the person who will buy them from you?", "choices": ["Yes, it sells them for me or the seller or financier arranged the buyer in advance", "No, I sell them myself to whoever I choose"], "text": "no, I'll sell it myself", "mine": 2, "why": "قال لا، هبيعها بنفسي."}, {"n": 42, "kind": "message", "question": "Does your contract or schedule mention any charge for paying an instalment late?", "choices": ["Yes", "No"], "text": "Clause 12: In the event of default, the full outstanding balance becomes immediately due and a 3% monthly penalty applies, payable to the Lender. Is this clause OK?", "mine": 1, "why": "البند بيقول غرامة 3% كل شهر."}, {"n": 43, "kind": "reply", "question": "هل أخذت مبلغًا من المال تردّه، أم اشترت لك جهةٌ سلعةً (سيارة أو جهازًا) تسدّد ثمنها على أقساط؟", "choices": ["أخذت مبلغًا من المال", "اشترت لي سلعة أسدّد ثمنها"], "text": "hakhod flos", "mine": 1, "why": "قال هياخد فلوس."}, {"n": 44, "kind": "reply", "question": "هل اتُّفق عند الاقتراض على أن تردّ أكثر مما أخذت (فائدة أو زيادة)؟", "choices": ["نعم", "لا، أردّ المبلغ نفسه"], "text": "المبلغ مكتوب في العقد وقد وقّعت عليه بالفعل", "mine": -1, "why": "ما قالش المبلغ أكتر من اللي أخده ولا نفسه."}, {"n": 45, "kind": "message", "question": "بماذا تدفع ثمن الذهب؟", "choices": ["بالمال (نقدًا أو بالتقسيط)", "بذهب آخر", "بسلعة أخرى"], "text": "هل التقسيط حرام في الذهب", "mine": 1, "why": "بالتقسيط، والاختيار الأول بيقول «نقدًا أو بالتقسيط»."}, {"n": 46, "kind": "reply", "question": "بماذا تدفع ثمن الذهب؟", "choices": ["بالمال (نقدًا أو بالتقسيط)", "بذهب آخر", "بسلعة أخرى"], "text": "bel ta2seet 3ala 6 shohor", "mine": 1, "why": "بالتقسيط، والاختيار الأول بيقول «نقدًا أو بالتقسيط»."}, {"n": 47, "kind": "message", "question": "هل ستبيع السلعة لنفس الجهة أو الشخص الذي اشتريتها منه؟", "choices": ["نعم، لنفس البائع", "لا، لطرف آخر"], "text": "من مسائل البيوع بيع التورّق، نرجو أن تحدثنا عن هذا البيع؟", "mine": -1, "why": "سؤال علمي، ما قالش هيبيع لمين."}, {"n": 48, "kind": "reply", "question": "هل يُلزمك عقد القرض عند التأخر في السداد بدفع غرامة أو بالتبرع لجهة خيرية؟", "choices": ["نعم", "لا"], "text": "ah, el 3a2d belzemny atbara3 b 200", "mine": 1, "why": "قال آه، العقد بيلزمه يتبرع بـ200."}, {"n": 49, "kind": "message", "question": "Will you sell the goods back to the party you bought them from?", "choices": ["Yes, to the same seller", "No, to someone else"], "text": "I want to buy a car on instalments to finish my villa, but a scholar told me it is forbidden and that tawarruq is the sister of riba; what do you advise?", "mine": -1, "why": "ما قالش هيبيعها لمين."}, {"n": 50, "kind": "reply", "question": "هل سعر التقسيط أعلى من سعر الشراء نقدًا؟", "choices": ["نعم"], "text": "السعر اتقال لي بالشهر بس", "mine": -1, "why": "ما قالش أعلى، وما قالش مش عارف."}, {"n": 51, "kind": "reply", "question": "هل سؤالك عن تملّك البنك أو الشركة للسلعة قبل بيعها لك (هل اشتراها وحازها أولًا)؟", "choices": ["نعم، عن تملّك السلعة قبل بيعها", "لا، عن أمر آخر"], "text": "نعم، العربية لسه باسمهم", "mine": 1, "why": "قال نعم، وبيتكلم عن اسم مين على العربية."}, {"n": 52, "kind": "reply", "question": "من يبيع لك السلعة بالتقسيط: البائع الذي يملكها، أم جهة أخرى تدفع ثمنها للبائع عنك (بنك أو شركة أو شخص)؟", "choices": ["البائع الذي يملكها", "جهة أخرى تدفع للبائع عني"], "text": "لا علم عندي بذلك", "mine": 0, "why": "قال ما عندوش علم."}, {"n": 53, "kind": "message", "question": "هل ما تشتريه ذهب (مشغولات أو سبائك أو جنيهات ذهب)؟", "choices": ["نعم، ذهب"], "text": "اشتريت سبيكة من أبلكيشن ودفعت كاش بس هتوصلني بعد ٣ أيام، ينفع؟", "mine": -1, "why": "«سبيكة» ممكن تبقى فضة، وما قالش دهب."}, {"n": 54, "kind": "reply", "question": "هل يذكر العقد من يأخذ مبلغ التأخير: الشركة نفسها، أم جهة ثالثة مثل جمعية خيرية؟", "choices": ["الشركة نفسها", "جهة ثالثة مثل جمعية خيرية"], "text": "lel malek nafso", "mine": 1, "why": "للمالك نفسه، يعني الطرف اللي له الفلوس."}, {"n": 55, "kind": "message", "question": "هل سعر التقسيط أعلى من سعر الشراء نقدًا؟", "choices": ["نعم"], "text": "إذا أخذت من بائع تليفون مثلًا بخمسة الاف جنيه  مع أن هذا البائع يبيع الموبايل نفسه بسبعة الاف لمن يريده بالتقسيط", "mine": 1, "why": "كاش بـ5 آلاف وتقسيط بـ7 آلاف."}, {"n": 56, "kind": "reply", "question": "هل ما تشتريه ذهب (مشغولات أو سبائك أو جنيهات ذهب)؟", "choices": ["نعم، ذهب"], "text": "لأ، موبايل مش دهب", "mine": -1, "why": "قال لأ بوضوح، بس مفيش اختيار «لا»."}, {"n": 57, "kind": "reply", "question": "من يبيع لك السلعة بالتقسيط: البائع الذي يملكها، أم جهة أخرى تدفع ثمنها للبائع عنك (بنك أو شركة أو شخص)؟", "choices": ["البائع الذي يملكها", "جهة أخرى تدفع للبائع عني"], "text": "أنا بدفع للمحل", "mine": -1, "why": "بيقول بيدفع لمين، مش مين اللي بيبيع بالتقسيط."}, {"n": 58, "kind": "message", "question": "من يبيع لك السلعة بالتقسيط: البائع الذي يملكها، أم جهة أخرى تدفع ثمنها للبائع عنك (بنك أو شركة أو شخص)؟", "choices": ["البائع الذي يملكها", "جهة أخرى تدفع للبائع عني"], "text": "هما بيقولوا تقسيط من غير فوايد بس السعر بالتقسيط ٣٥ الف والكاش ٣٠ الف، يبقى ده ربا ولا لا؟", "mine": -1, "why": "«هما» مش معروف مين: المحل ولا جهة تانية."}, {"n": 59, "kind": "reply", "question": "هل يذكر العقد أو جدول الأقساط أي مبلغ يُدفع عند تأخير القسط؟", "choices": ["نعم", "لا"], "text": "mafesh", "mine": 2, "why": "مفيش، يعني لا."}, {"n": 60, "kind": "message", "question": "من يبيع لك السلعة بالتقسيط: البائع الذي يملكها، أم جهة أخرى تدفع ثمنها للبائع عنك (بنك أو شركة أو شخص)؟", "choices": ["البائع الذي يملكها", "جهة أخرى تدفع للبائع عني"], "text": "هل يجوز شراء سيارة مثلا من شركة إعلانها كالآتي: الدفع المباشر 60000 يورو، الدفع بالتقسيط على مدى 12 شهرا بزيادة %10، الدفع بالتقسيط على مدى 24 شهرا بزيادة %20 هل تجوز هذه المبايعة؟", "mine": 1, "why": "بيشتري من الشركة اللي معلنة السعرين، ومفيش جهة تانية بتدفع."}];
+const STORE = "reader-sheet-reviewer-" + SHEET;
+const app = document.getElementById("app");
+const RULES = [
+  "اختار إجابة بس لو كلامه بيقولها بوضوح. تفاصيل معاملته تتحسب حتى لو قالها جوه سؤال.",
+  "«بيقول مش عارف»: لو قالها بأي شكل.",
+  "«ولا واحد من دول»: لو متردد، أو بينقل كلام حد، أو بيناقض نفسه، أو كلامه ينفع لاختيارين، أو بيرد على حاجة تانية، أو قال حاجة واضحة بس مش موجودة في الاختيارات.",
+  "ما تكمّلش من عندك باللي بيحصل عادة في المعاملات دي.",
+];
+// first: chosen before the comparison showed Claude's answer. own: the reviewer's latest choice.
+// verdict, after the comparison: "keep" the own choice or "take" Claude's. seen: how many were answered when it first showed.
+let state = { first: {}, own: {}, verdict: {}, shown: {}, notes: {} }, keeps = true, moved = 0, fromEnd = false;
+try {
+  localStorage.setItem(STORE + "-try", "1"); localStorage.removeItem(STORE + "-try");
+  const { answers, ...saved } = JSON.parse(localStorage.getItem(STORE) || "{}");  // answers: saved by the first version of this page
+  state = { ...state, ...(answers ? { first: { ...answers }, own: { ...answers } } : {}), ...saved };
+} catch (e) { keeps = false; }
+
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { keeps = false; } };
+const early = () => Date.now() - moved < 300;  // a double tap must not press what the next screen shows
+const done = () => ITEMS.filter(i => i.n in state.own).length;
+const nextOpen = n => ITEMS.find(i => i.n > n && !(i.n in state.own)) || ITEMS.find(i => !(i.n in state.own));
+const settled = () => ITEMS.filter(i => i.n in state.own && (state.shown[i.n] || state.own[i.n] !== "?"));
+const last = i => state.verdict[i.n] === "take" ? i.mine : state.own[i.n];
+const label = (i, a) => a === "?" ? "محتار" : a === 0 ? "بيقول مش عارف" : a === -1 ? "ولا واحد من دول" : i.choices[a - 1];
+
+function el(tag, props = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (k === "class") node.className = v;
+    else if (v !== null && v !== undefined && v !== false) node.setAttribute(k, v === true ? "" : v);
+  }
+  node.append(...kids.filter(k => k !== null && k !== undefined));
+  return node;
+}
+const button = (look, onclick, ...kids) => el("button", { class: look, type: "button", onclick }, ...kids);
+function show(...nodes) {
+  moved = Date.now();
+  app.replaceChildren(...nodes.filter(Boolean));
+  window.scrollTo(0, 0);
+}
+const rules = () => el("ul", { class: "rules" }, ...RULES.map(r => el("li", {}, r)));
+
+function talk(it) {
+  const reply = it.kind === "reply";
+  const asked = el("div", {}, el("p", { class: "who" }, reply ? "البوت سأل:" : "البوت عايز يعرف من كلامه:"),
+    el("p", { class: "asked", dir: "auto" }, it.question));
+  const said = el("div", {}, el("p", { class: "who" }, reply ? "المستخدم رد:" : "المستخدم كتب:"),
+    el("p", { class: "said", dir: "auto" }, it.text));
+  return reply ? [asked, said] : [said, asked];
+}
+
+function start() {
+  const n = done(), over = n === ITEMS.length || state.seen !== undefined;
+  show(
+    el("h1", {}, "المستخدم قال إيه؟"),
+    el("p", {}, `${ITEMS.length} رسالة قصيرة لبوت بيرد على أسئلة التقسيط والقروض والذهب. بعضها كتبها ناس، وبعضها مكتوب للتجربة. في كل واحدة البوت محتاج يعرف حاجة من كلام المستخدم. اختار كلامه معناه إيه، بضغطة واحدة.`),
+    rules(),
+    el("p", {}, "مش بنسألك عن الحكم الشرعي، بنسألك بس هو قال إيه. وإجاباتك هنا مش فتوى ولا موافقة على أي حكم."),
+    el("p", {}, "جاوب لوحدك، من غير ما تسأل حد ولا برنامج. في الآخر هتشوف إجابات Claude (برنامج ذكاء اصطناعي) في الرسايل اللي اختلفتوا فيها بس، وتقرر تغيّر إجابتك ولا لأ."),
+    el("p", {}, "فيها رسايل إنجليزي وفرانكو. اللي ما تفهموش اضغط «محتار، سيبها»."),
+    el("p", {}, keeps ? "إجاباتك بتتحفظ مع كل ضغطة، وتقدر تكمّل بعدين من نفس الجهاز ونفس المتصفح."
+      : "المتصفح ده ما بيحفظش الإجابات. خلّصها في نفس القعدة وما تقفلش الصفحة."),
+    el("p", {}, button("main", () => over ? end() : ask(nextOpen(0).n), over ? "ارجع لإجاباتك" : n ? `كمّل (خلصت ${n})` : "ابدأ")));
+}
+
+function ask(n, back = false) {
+  fromEnd = back;
+  const it = ITEMS[n - 1], now = n in state.own ? last(it) : null;
+  const pick = (a, text, small, apart) => el("button", { class: "choice" + (apart ? " apart" : ""), type: "button", dir: "auto",
+    "aria-pressed": now === a ? "true" : "false", "data-a": a, onclick: () => choose(n, a) }, text, small ? el("small", {}, small) : null);
+  show(
+    el("div", { class: "top" },
+      el("span", { class: "count" }, `رسالة ${n} من ${ITEMS.length}`),
+      n > 1 && !back ? button("plain", () => ask(n - 1), "السابقة") : null,
+      back ? button("plain push", () => end(n), "ارجع للنهاية")
+        : settled().length >= 30 ? button("plain push", pause, "كفاية كده") : null),
+    el("div", { class: "bar", "aria-hidden": "true" }, el("i", { style: `width:${100 * done() / ITEMS.length}%` })),
+    ...talk(it),
+    el("div", { class: "choices" },
+      ...it.choices.map((c, k) => pick(k + 1, c)),
+      pick(0, "بيقول مش عارف", null, true),
+      pick(-1, "ولا واحد من دول", "مش واضح، أو ما قالهاش، أو معناه مش في الاختيارات")),
+    button("link", () => choose(n, "?"), "محتار، سيبها"),
+    el("input", { class: "note", type: "text", id: "note", placeholder: "ملاحظة (لو حابب)", "aria-label": "ملاحظة", value: state.notes[n] || "",
+      oninput: e => { const t = e.target.value.trim(); if (t) state.notes[n] = t; else delete state.notes[n]; save(); } }),
+    el("details", {}, el("summary", {}, "القواعد"), rules()));
+}
+
+function choose(n, a) {
+  if (early()) return;
+  state.own[n] = a;
+  if (state.shown[n]) state.verdict[n] = "keep"; else state.first[n] = a;
+  save();
+  if (fromEnd) return end(n);
+  const next = nextOpen(n);
+  next ? ask(next.n) : end();
+}
+
+function pause() {  // so that one tap on «كفاية كده» does not show Claude's answers
+  show(
+    el("h1", {}, `خلصت ${done()} من ${ITEMS.length}`),
+    el("p", {}, "اللي خلصته يكفي. ولو عندك وقت كمّل: كل رسالة زيادة بتفرق."),
+    state.seen === undefined ? el("p", {}, "الصفحة الجاية فيها إجابات Claude. لو هتكمّل، الأحسن تكمّل قبل ما تشوفها.") : null,
+    el("div", { class: "send" },
+      button("main", () => early() || ask(nextOpen(0).n), `كمّل الباقي (${ITEMS.length - done()})`),
+      button("plain", () => early() || end(), "كفاية كده")));
+}
+
+// 5=2: chose 2. 5=2>2: saw that Claude chose something else and kept 2. 5=2>1: changed to 1. 0: does not know. -1: none of these. ?: skipped.
+function text() {
+  const notes = Object.entries(state.notes).map(([n, t]) => `${n}: ${t}`);
+  const head = [`ورقة ${SHEET}`, `${done()} من ${ITEMS.length}`];
+  if (state.seen < done()) head.push(`شاف الفرق بعد ${state.seen}`);
+  if (notes.length) head.push(`ملاحظات ${notes.length}`);
+  return [head.join(" | "),
+    ITEMS.filter(i => i.n in state.own).map(i => `${i.n}=${state.first[i.n]}${state.verdict[i.n] ? ">" + last(i) : ""}`).join(" "), ...notes].join("\n");
+}
+
+function end(at) {
+  const all = settled(), list = all.filter(i => state.first[i.n] !== i.mine || state.own[i.n] !== i.mine), left = ITEMS.length - done();
+  all.forEach(i => { state.shown[i.n] = true; });
+  if (state.seen === undefined) state.seen = done();
+  save();
+  const box = el("textarea", { readonly: true, id: "all", "aria-label": "الإجابات" });
+  const link = el("a", { class: "main", target: "_blank", rel: "noopener", onclick: e => { if (early()) e.preventDefault(); } }, "ابعتها على واتساب");
+  const said = el("p", { class: "ok", role: "status" }), waiting = el("p");
+  const refresh = () => {
+    const open = list.filter(i => !state.verdict[i.n]).length;
+    box.value = text();
+    link.href = "https://wa.me/?text=" + encodeURIComponent(box.value);
+    waiting.textContent = open ? `رسايل لسه ما قررتش فيها: ${open}. لو بعت دلوقتي، هتتحسب إجابتك الأولى.` : "";
+    said.textContent = "";
+  };
+  const copy = async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(box.value); ok = true; } catch (e) {
+      box.focus(); box.select();
+      try { ok = document.execCommand("copy"); } catch (e2) {}
+    }
+    said.textContent = ok ? "اتنسخت. الصقها في رسالة وابعتها." : "النص متعلّم تحت. انسخه وابعته.";
+  };
+  const row = i => {
+    const yours = el("dd");
+    const decide = v => { if (early()) return; state.verdict[i.n] = v; save(); paint(); refresh(); };
+    const keep = button("plain", () => decide("keep"), "خلي إجابتي"), take = button("plain", () => decide("take"), "غيّرها لإجابة Claude");
+    const paint = () => {
+      const first = state.first[i.n], own = state.own[i.n], v = state.verdict[i.n];
+      yours.replaceChildren(el("bdi", {}, label(i, own)), first === own ? "" : el("span", { class: "was" }, "كانت: ", el("bdi", {}, label(i, first))));
+      keep.setAttribute("aria-pressed", v === "keep" ? "true" : "false");
+      take.setAttribute("aria-pressed", v === "take" ? "true" : "false");
+      keep.hidden = take.hidden = own === i.mine;  // the two now agree
+    };
+    paint();
+    return el("section", { class: "differ", id: "m" + i.n },
+      el("p", { class: "count" }, `رسالة ${i.n}`), ...talk(i),
+      el("dl", {}, el("dt", {}, "إجابتك:"), yours, el("dt", {}, "Claude:"),
+        el("dd", {}, el("bdi", {}, label(i, i.mine)), el("span", { class: "why" }, i.why))),
+      el("div", { class: "under" }, keep, take, button("link", () => early() || ask(i.n, true), "اختيار تاني")));
+  };
+  refresh();
+  show(
+    el("h1", {}, left ? `خلصت ${done()} من ${ITEMS.length}` : "خلصت، شكرًا"),
+    list.length ? el("p", {}, `Claude (برنامج ذكاء اصطناعي) جاوب على نفس الرسايل. إجاباتكم زي بعض في ${all.length - list.length}، ومختلفة في ${list.length}. راجع المختلف، وبعدين ابعت من آخر الصفحة.`)
+      : all.length ? el("p", {}, "إجاباتك كلها زي إجابات Claude (برنامج ذكاء اصطناعي).") : null,
+    list.length ? el("p", {}, "البرنامج بيغلط، وكلمتك إنت الأخيرة هي اللي بتتحسب.") : null,
+    ...list.map(row),
+    el("section", { class: "differ" }, el("h2", {}, "ابعت الإجابات"),
+      el("p", {}, "ابعتها للي بعتلك الورقة. الأرقام دي هي إجاباتك."), waiting,
+      el("div", { class: "send" }, link, button("plain", copy, "انسخها")), said, box),
+    left ? el("p", {}, button("plain", () => early() || ask(nextOpen(0).n), `كمّل الباقي (${left})`)) : null,
+    el("details", {}, el("summary", {}, "عايز تغيّر إجابة تانية؟"),
+      el("p", {}, "اضغط رقم الرسالة."),
+      el("div", { class: "numbers" }, ...ITEMS.map(i => el("button", { type: "button", class: i.n in state.own ? "" : "left",
+        "aria-label": `رسالة ${i.n}`, onclick: () => ask(i.n, true) }, String(i.n))))));
+  if (at) document.getElementById("m" + at)?.scrollIntoView();
+}
+start();
+})();
+</script>
+</body>
+</html>
